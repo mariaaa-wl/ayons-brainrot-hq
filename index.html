@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7e7bf">
+<title>Ayon's Brainrot HQ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+:root {
+ --paper:#f7e7bf;
+ --yellow:#ead8a9;
+ --brown:#43291d;
+ --ink:#211d18;
+ --white:#fffdf6;
+ --olive:#9a9b7a;
+ --muted:#806b54;
+ --shadow:5px 6px 0 var(--brown);
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+
+body {
+ margin:0;
+ background:var(--paper);
+ color:var(--ink);
+ font-family:"Space Grotesk","Noto Sans Bengali",sans-serif;
+ min-height:100vh;
+}
+
+body:before {
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.13;
+ background-image:radial-gradient(#43291d .7px,transparent .7px);
+ background-size:8px 8px;
+ z-index:-1;
+}
+
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.wrap {width:min(1100px,calc(100% - 32px));margin:auto}
+
+.topbar {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 0;
+ border-bottom:2px solid var(--brown);
+ font:11px "DM Mono",monospace;
+ letter-spacing:.08em;
+}
+
+.status {display:flex;gap:8px;align-items:center}
+.dot {width:9px;height:9px;border-radius:50%;background:#85896a}
+
+.hero {
+ padding:62px 0 48px;
+ display:grid;
+ grid-template-columns:1.25fr .75fr;
+ gap:28px;
+ align-items:center;
+}
+
+.eyebrow {
+ font:500 11px "DM Mono",monospace;
+ letter-spacing:.14em;
+ text-transform:uppercase;
+ color:#76694f;
+}
+
+h1 {
+ font-size:clamp(46px,8vw,92px);
+ line-height:.91;
+ letter-spacing:-.075em;
+ margin:14px 0 18px;
+}
+
+h1 .outline {
+ color:transparent;
+ -webkit-text-stroke:2px var(--brown);
+}
+
+h1 .green {
+ color:#e9eadb;
+ background:var(--ink);
+ padding:0 .12em;
+ display:inline-block;
+ transform:rotate(-2deg);
+}
+
+.lead {
+ font-family:"Noto Sans Bengali",sans-serif;
+ line-height:1.8;
+ color:#614a38;
+ max-width:560px;
+ font-size:15px;
+}
+
+.hero-card {
+ background:#e8d5aa;
+ border:2px solid var(--brown);
+ box-shadow:var(--shadow);
+ padding:23px;
+ transform:rotate(2deg);
+ position:relative;
+}
+
+.hero-card:after {
+ content:"";
+ position:absolute;
+ right:14px;
+ top:12px;
+ width:34px;
+ height:34px;
+ border:2px dashed var(--brown);
+ border-radius:50%;
+}
+
+.stamp {
+ font:500 10px "DM Mono",monospace;
+ border:1px solid var(--brown);
+ padding:5px 8px;
+ display:inline-block;
+}
+
+.hero-card h2 {
+ font-size:35px;
+ line-height:1;
+ margin:26px 0 10px;
+}
+
+.hero-card p {
+ font:13px/1.7 "Noto Sans Bengali",sans-serif;
+ margin:0;
+}
+
+.primary {
+ margin-top:22px;
+ background:var(--olive);
+ color:var(--ink);
+ border:2px solid var(--brown);
+ padding:13px 18px;
+ font-weight:700;
+ box-shadow:3px 3px 0 var(--brown);
+ transition:.18s;
+}
+
+.primary:hover,.action:hover,.category:hover {
+ transform:translate(-2px,-2px);
+ box-shadow:5px 5px 0 var(--brown);
+}
+
+.section-head {
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:12px;
+ margin:30px 0 16px;
+}
+
+.section-head h2 {font-size:28px;margin:0}
+.section-head small {font:10px "DM Mono",monospace;color:var(--muted)}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+}
+
+.category {
+ min-height:190px;
+ text-align:left;
+ padding:17px;
+ border:2px solid var(--brown);
+ box-shadow:var(--shadow);
+ transition:.18s;
+ position:relative;
+ overflow:hidden;
+}
+
+.category:nth-child(1) {background:#ead8a9}
+.category:nth-child(2) {background:#d9c99f}
+.category:nth-child(3) {background:#f1d8a4}
+
+.category:nth-child(4) {
+ background:#25251f;
+ color:var(--white);
+ border-color:#25251f;
+ box-shadow:5px 6px 0 var(--olive);
+}
+
+.category .num {
+ font:11px "DM Mono",monospace;
+ opacity:.7;
+}
+
+.category .emoji {
+ font-size:30px;
+ display:block;
+ margin:17px 0 10px;
+}
+
+.category strong {font-size:17px;display:block}
+
+.category p {
+ font:11px/1.6 "Noto Sans Bengali",sans-serif;
+ margin:7px 0 0;
+ opacity:.8;
+}
+
+.category .arrow {
+ position:absolute;
+ right:15px;
+ bottom:13px;
+ font-size:20px;
+}
+
+.panel {
+ margin:46px 0 30px;
+ background:var(--white);
+ border:2px solid var(--brown);
+ box-shadow:var(--shadow);
+ padding:clamp(18px,4vw,32px);
+ display:none;
+}
+
+.panel.active {
+ display:block;
+ animation:rise .25s ease;
+}
+
+@keyframes rise {
+ from {opacity:0;transform:translateY(8px)}
+ to {opacity:1;transform:none}
+}
+
+.panel-top {
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:center;
+ border-bottom:1px solid #d8c6a4;
+ padding-bottom:15px;
+}
+
+.panel-title {
+ margin:0;
+ font-size:clamp(22px,4vw,34px);
+}
+
+.back {
+ border:1px solid var(--brown);
+ background:transparent;
+ padding:8px 11px;
+ font:11px "DM Mono",monospace;
+}
+
+.content-layout {
+ display:grid;
+ grid-template-columns:180px 1fr;
+ gap:24px;
+ padding-top:22px;
+}
+
+.joke-list {
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+
+.joke-number {
+ background:#f4e8cf;
+ border:1px solid #bda783;
+ text-align:left;
+ padding:10px 12px;
+ font:12px "DM Mono",monospace;
+}
+
+.joke-number.selected {
+ background:var(--ink);
+ color:#e9eadb;
+ border-color:var(--ink);
+}
+
+.joke-view {
+ background:#f8efd9;
+ border:1px solid #c8b48e;
+ min-height:230px;
+ padding:clamp(18px,4vw,30px);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+
+.joke-label {
+ font:10px "DM Mono",monospace;
+ color:#76694f;
+}
+
+.joke-text {
+ font:500 clamp(16px,2.2vw,21px)/1.9 "Noto Sans Bengali",sans-serif;
+ white-space:pre-wrap;
+ margin:22px 0;
+ overflow-wrap:anywhere;
+}
+
+.controls {
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ align-items:center;
+}
+
+.action {
+ border:1.5px solid var(--brown);
+ background:var(--white);
+ padding:9px 12px;
+ font-size:12px;
+ font-weight:600;
+ box-shadow:2px 2px 0 var(--brown);
+ transition:.18s;
+}
+
+.action.dark {
+ background:var(--ink);
+ color:#e9eadb;
+}
+
+.reactions {
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ margin-top:18px;
+ align-items:center;
+}
+
+.reactions span {
+ font:10px "DM Mono",monospace;
+ color:var(--muted);
+}
+
+.react {
+ border:1px solid #bda783;
+ background:#fffaf0;
+ padding:7px 10px;
+ border-radius:30px;
+ font-size:15px;
+}
+
+.react.active {
+ background:var(--olive);
+ border-color:var(--ink);
+}
+
+.empty {
+ font:14px/1.8 "Noto Sans Bengali",sans-serif;
+ color:var(--muted);
+ padding:30px 10px;
+ text-align:center;
+}
+
+.add-box {
+ margin-top:18px;
+ border-top:1px dashed #bda783;
+ padding-top:18px;
+}
+
+.add-box h3 {font-size:15px;margin:0 0 10px}
+
+textarea,input {
+ width:100%;
+ border:1.5px solid var(--brown);
+ background:#fffdf7;
+ padding:12px;
+ color:var(--ink);
+ outline:none;
+}
+
+textarea {
+ min-height:90px;
+ resize:vertical;
+ font:13px/1.7 "Noto Sans Bengali",sans-serif;
+}
+
+.form-row {
+ display:flex;
+ gap:9px;
+ margin-top:9px;
+}
+
+.form-row input {flex:1}
+
+.note {
+ font:11px/1.7 "Noto Sans Bengali",sans-serif;
+ color:var(--muted);
+}
+
+footer {
+ margin-top:60px;
+ background:var(--ink);
+ color:var(--white);
+ padding:28px 0;
+}
+
+.footer-inner {
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ align-items:center;
+ font:11px "DM Mono",monospace;
+}
+
+.footer-inner b {color:#e9eadb;font-weight:500}
+
+.toast {
+ position:fixed;
+ left:50%;
+ bottom:22px;
+ transform:translate(-50%,20px);
+ background:var(--ink);
+ color:#e9eadb;
+ padding:11px 16px;
+ font:12px "DM Mono",monospace;
+ opacity:0;
+ pointer-events:none;
+ transition:.2s;
+ z-index:5;
+}
+
+.toast.show {
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(max-width:760px) {
+ .hero {
+  grid-template-columns:1fr;
+  padding:42px 0 30px;
+ }
+ .hero-card {
+  max-width:430px;
+  margin:5px 8px 10px 3px;
+ }
+ .grid {grid-template-columns:repeat(2,1fr)}
+ .category {min-height:170px}
+ .content-layout {grid-template-columns:1fr}
+ .joke-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(58px,1fr));
+ }
+ .joke-number {text-align:center;padding:9px 5px}
+ .footer-inner {
+  flex-direction:column;
+  align-items:flex-start;
+ }
+}
+
+@media(max-width:390px) {
+ .wrap {width:calc(100% - 22px)}
+ .grid {gap:10px}
+ .category {padding:12px;min-height:160px}
+ .category strong {font-size:15px}
+ .hero-card h2 {font-size:30px}
+ .form-row {flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap topbar">
+ <div>ABHQ / EST. 2026</div>
+ <div class="status"><i class="dot"></i> OPEN FOR NONSENSE</div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+ <div>
+  <div class="eyebrow">/// The internet's least serious headquarters</div>
+  <h1>AYON'S<br><span class="outline">BRAINROT</span><br><span class="green">HQ.</span></h1>
+  <p class="lead">
+   স্বাগতম এমন এক জায়গায়, যেখানে জোকসের কোনো গ্যারান্টি নেই—
+   কিন্তু হাসির চেষ্টা ১০০%। Pick your category. Enter the chaos.
+  </p>
+  <button class="primary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+   ENTER THE CHAOS ↘
+  </button>
+ </div>
+
+ <aside class="hero-card">
+  <span class="stamp">TOP SECRET // NOT REALLY</span>
+  <h2>LESS<br>LOGIC.<br>MORE LOL.</h2>
+  <p>Officially unofficial home of jokes, questionable ideas and premium-grade nonsense.</p>
+  <div style="margin-top:22px;font:10px 'DM Mono',monospace">
+   WARNING: MAY CAUSE RANDOM 😂
+  </div>
+ </aside>
+</section>
+
+<section id="categories">
+ <div class="section-head">
+  <h2>Choose your chaos.</h2>
+  <small>4 CATEGORIES / UNLIMITED NONSENSE</small>
+ </div>
+
+ <div class="grid">
+
+  <button class="category" onclick="openCategory('normal')">
+   <span class="num">01 / EVERYDAY</span>
+   <span class="emoji">🤡</span>
+   <strong>NORMAL JOKES</strong>
+   <p>হালকা মজা, দৈনন্দিন কাণ্ডকারখানা।</p>
+   <span class="arrow">↗</span>
+  </button>
+
+  <button class="category" onclick="openCategory('savage')">
+   <span class="num">02 / NO FILTER</span>
+   <span class="emoji">🔥</span>
+   <strong>SAVAGE ZONE</strong>
+   <p>রোস্ট, স্যাটায়ার আর একটু ঝাঁজ।</p>
+   <span class="arrow">↗</span>
+  </button>
+
+  <button class="category" onclick="openCategory('pickup')">
+   <span class="num">03 / SMOOTH?</span>
+   <span class="emoji">💌</span>
+   <strong>PICKUP LINES</strong>
+   <p>Cheesy lines. Zero guarantee.</p>
+   <span class="arrow">↗</span>
+  </button>
+
+  <button class="category" onclick="openCategory('random')">
+   <span class="num">04 / USER GENERATED</span>
+   <span class="emoji">🛸</span>
+   <strong>RANDOM CHAOS</strong>
+   <p>নিজের অদ্ভুত আইডিয়া নিজেই জমা দাও।</p>
+   <span class="arrow">↗</span>
+  </button>
+
+ </div>
+</section>
+
+<section class="panel" id="panel">
+
+ <div class="panel-top">
+  <div>
+   <div class="eyebrow" id="panel-kicker">CATEGORY / 01</div>
+   <h2 class="panel-title" id="panel-title">NORMAL JOKES</h2>
+  </div>
+  <button class="back" onclick="closePanel()">← MENU</button>
+ </div>
+
+ <div class="content-layout">
+  <div class="joke-list" id="joke-list"></div>
+
+  <div>
+   <div class="joke-view" id="joke-view"></div>
+
+   <div class="reactions">
+    <span>YOUR REACTION</span>
+    <button class="react" data-emoji="😂" onclick="react(this)">😂 <small>0</small></button>
+    <button class="react" data-emoji="😭" onclick="react(this)">😭 <small>0</small></button>
+    <button class="react" data-emoji="💀" onclick="react(this)">💀 <small>0</small></button>
+    <button class="react" data-emoji="❤️" onclick="react(this)">❤️ <small>0</small></button>
+    <button class="react" data-emoji="🤯" onclick="react(this)">🤯 <small>0</small></button>
+   </div>
+  </div>
+ </div>
+
+ <div class="add-box">
+  <h3>＋ ADD YOUR OWN JOKE</h3>
+  <textarea id="new-joke" placeholder="এখানে নিজের জোকস লিখো..."></textarea>
+
+  <div class="form-row">
+   <input id="joke-title" maxlength="45" placeholder="Optional title">
+   <button class="action dark" onclick="addJoke()">SAVE JOKE ↗</button>
+  </div>
+
+  <p class="note">
+   নতুন জোকস এই ব্রাউজারের Local Storage-এ সেভ হবে।
+   অন্য ডিভাইসে অটোমেটিক দেখা যাবে না।
+  </p>
+ </div>
+
+</section>
+</main>
+
+<footer>
+ <div class="wrap footer-inner">
+  <span>MADE WITH QUESTIONABLE HUMOUR.</span>
+  <b>© Maria Nabiha</b>
+  <span>ABHQ — 2026</span>
+ </div>
+</footer>
+
+<div class="toast" id="toast">COPIED!</div>
+
+<script>
+
+const starter = {
+
+normal: [
+
+`বাবা Ayon কে বললেন যে তার পড়াশোনার পেছনে অনেক টাকা খরচ হচ্ছে। Ayon উত্তর দিল, সে তা জানে বলেই কম পড়াশোনা করে বাবার খরচ কমানোর চেষ্টা করে।`,
+
+`Ayon ক্লাস সেভেনে উঠে মন খারাপ করলে বাবা তাকে সান্ত্বনা দিয়ে বললেন, তিনি নিজেও ক্লাস সেভেনেই জীবনের সেরা তিনটি বছর কাটিয়েছিলেন।`,
+
+`Ayon: তুই এত রোগা কেন?
+Maria: চিন্তা করে করে।
+Ayon: কীসের চিন্তা?
+Maria: রোগা হয়ে যাচ্ছি, সেই চিন্তা।`,
+
+`মা: পরীক্ষা কেমন হলো?
+Ayon: দুইটা প্রশ্ন ভুল হয়েছে।
+মা: বাকিগুলো?
+Ayon: বাকিগুলো তো লিখিইনি।`
+
+],
+
+savage: [
+
+`আমি প্রত্যাশাকে সাহায্য করতে চাই!
+
+শিক্ষক ছাত্র-ছাত্রীদের জিজ্ঞেস করছেন, কে কী হতে চায় ভবিষ্যতে।
+
+রানা: আমি পাইলট হতে চাই।
+সুমিত: আমি ডাক্তার হতে চাই।
+প্রত্যাশা: আমি একজন ভালো মা হতে চাই।
+
+অয়ন: আমি দীপাকে সাহায্য করতে চাই।
+
+শিক্ষক: কীভাবে?
+অয়ন: ওর স্বপ্ন পূরণে পাশে থেকে! 😌`,
+
+`ভালোবাসা দিবসে Ayon ও তার প্রেমিকা একসঙ্গে বসে আছে।
+
+প্রেমিকা: আমার সবকিছু তোমার!
+
+Ayon: তাহলে তোমার শপিংয়ের বিলটাও কি আমার? 😭`,
+
+`Ayon একজন শিক্ষক। সে মধুমিতাকে পড়াচ্ছে।
+
+Ayon: মধুমিতা, বাসায় গিয়ে সবকিছু দু-দুবার করে পড়বে এবং আমাকে দেখাবে।
+
+মধুমিতা: কিন্তু স্যার, কেউ যদি জেনে যায়?
+
+Ayon: পড়াশোনা নিয়ে এত লজ্জা কিসের?
+
+কিছুক্ষণ পর WhatsApp-এ মধুমিতার ভিডিও এলো। দেখা গেল, সে বইয়ের প্রতিটি পৃষ্ঠা দুবার করে পড়ছে!
+
+Ayon: বাহ! ছাত্রী আমার কথা রেখেছে! 😂`,
+
+`সিলেট থেকে Ayon-এর বাবা ছেলের বিয়ের জন্য চট্টগ্রামে পাত্রী দেখতে গেলেন।
+
+মেয়েকে দেখে খুব পছন্দ হলো। মেয়ের মাকে বললেন:
+
+মেয়ে আমার খুব পছন্দ হয়েছে। কিন্তু মেয়ে ফাঁকসাঁক (রান্নাবান্না) করতে পারে কিনা?
+
+মেয়ের মা: রান্না করতে পারে, তবে আপনার ছেলের সঙ্গে রান্নাঘরে কাজ ভাগাভাগি করতে পারবে কিনা সেটা আগে জেনে নেবেন!
+
+Ayon-এর বাবা: ওরে বাবা, বিয়ের আগেই এত শর্ত! 😭`,
+
+`ক্লাস টু-তে এক পিচ্চি মেয়ে দাঁড়িয়ে বলল:
+
+ম্যাডাম, আমার আম্মু কি পরীক্ষায় ফার্স্ট হতে পারবে?
+
+শিক্ষক: অবশ্যই পারবে সোনা।
+
+মেয়ে: আমার আপুও কি পারবে?
+
+শিক্ষক: হ্যাঁ, মন দিয়ে পড়লে সবাই পারবে।
+
+মেয়ে: তাহলে Ayon ভাইয়া কেন পারে না?
+
+পেছন থেকে Ayon: এই প্রশ্নটা পরীক্ষার সিলেবাসে ছিল না! 💀`,
+
+`Ayon-এর অফিসের কাজে মন বসে না। বস একদিন ডাকলেন তাকে।
+
+বস: শোনো, এভাবে চলবে না। তোমাকে চাঙা হতে হবে। আমারও আগে এমন হতো। তখন লাঞ্চ আওয়ারে বাড়ি গিয়ে ভাবীর হাতের মজার রান্না খেয়ে আসতাম। তুমিও চেষ্টা করে দেখো।
+
+এক সপ্তাহ পর বস দেখলেন Ayon দারুণ কাজ করছে।
+
+বস: কী মিয়া, পরামর্শ কাজে লাগলো?
+
+Ayon: জি স্যার! ভাবীর হাতের রান্না অসাধারণ! এখন তো প্রতিদিনই লাঞ্চে যেতে ইচ্ছে করে! 😂`,
+
+`রাসেল এবং রিয়াদ বসে গল্প করছে।
+
+রাসেল: Ayon কোথায়?
+রিয়াদ: Ayon দৌড়ের উপর আছে।
+রাসেল: তাহলে তো অনেক মজা করছে!
+রিয়াদ: দৌড়ের উপর আছে, তাহলে তো কষ্টে থাকার কথা!
+রাসেল: আরে, Ayon-এর গার্লফ্রেন্ডের নামই তো দৌড়! 😂`
+
+],
+
+pickup: [
+
+`আপনি কি "লাভ অ্যাট ফার্স্ট সাইট"-এ বিশ্বাস রাখেন, নাকি আরেকবার ঘুরে আসবো?`,
+
+`আপনি কি কোনো ম্যাজিশিয়ান? আপনাকে দেখলে আমার চার পাশের সব কিছু উধাও হয়ে যায়!`,
+
+`আপনি কি খুব ক্লান্ত? কারণ অনেকদিন ধরে আপনি আমার হৃদয়ে ঘুরে বেড়াচ্ছেন!`,
+
+`তুমি কি আইফোন? কারণ তোমাকে স্বপ্নেই শুধু দেখা যায় কিন্তু বাস্তবে ছোঁয়া যায়না ☹️☹️।`,
+
+`তুমিই কি গুগল? কারণ আমি যা কিছু খুঁজছি, তার সবই তো তোমার মধ্যে আছে।`,
+
+`তোমার কাছে ম্যাপ আছে? আমি আসলে হারিয়ে গিয়েছি, তোমার চোখে 😉।`,
+
+`তুমি কি time traveller? কারণ আমি তোমাকে আমার ভবিষ্যতে দেখতে পাচ্ছি 😉।`
+
+],
+
+random: []
+
+};
+
+let data = JSON.parse(JSON.stringify(starter));
+
+try {
+ const saved = JSON.parse(localStorage.getItem('abhq_user_jokes') || '{}');
+ Object.keys(saved).forEach(k => {
+  if(data[k]) data[k] = data[k].concat(saved[k]);
+ });
+} catch(e) {}
+
+const labels = {
+ normal:['01 / EVERYDAY','NORMAL JOKES'],
+ savage:['02 / NO FILTER','SAVAGE ZONE'],
+ pickup:['03 / SMOOTH?','PICKUP LINES'],
+ random:['04 / USER GENERATED','RANDOM CHAOS']
+};
+
+let current = 'normal';
+let selected = 0;
+let reactions = {};
+
+function openCategory(key) {
+ current = key;
+ selected = 0;
+
+ document.getElementById('panel').classList.add('active');
+ document.getElementById('panel-kicker').textContent = labels[key][0];
+ document.getElementById('panel-title').textContent = labels[key][1];
+
+ render();
+
+ document.getElementById('panel').scrollIntoView({
+  behavior:'smooth',
+  block:'start'
+ });
+}
+
+function closePanel() {
+ document.getElementById('panel').classList.remove('active');
+ document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+}
+
+function render() {
+
+ const list = document.getElementById('joke-list');
+ const view = document.getElementById('joke-view');
+
+ list.innerHTML = '';
+
+ const jokes = data[current];
+
+ jokes.forEach((j,i) => {
+
+  const b = document.createElement('button');
+
+  b.className = 'joke-number' + (i===selected ? ' selected' : '');
+
+  b.textContent = String(i+1).padStart(2,'0');
+
+  b.onclick = () => {
+   selected = i;
+   render();
+  };
+
+  list.appendChild(b);
+
+ });
+
+ if(!jokes.length) {
+
+  view.innerHTML =
+  '<div class="empty">এখনো এখানে কোনো জোকস নেই।<br>প্রথম জোকসটা তুমিই যোগ করো! ✍️</div>';
+
+  document.querySelector('.reactions').style.display = 'none';
+
+ } else {
+
+  document.querySelector('.reactions').style.display = 'flex';
+
+  const joke = jokes[selected];
+
+  view.innerHTML = '';
+
+  const label = document.createElement('div');
+  label.className = 'joke-label';
+  label.textContent = 'JOKE FILE / ' + String(selected+1).padStart(2,'0');
+
+  const p = document.createElement('p');
+  p.className = 'joke-text';
+  p.textContent = joke;
+
+  const controls = document.createElement('div');
+  controls.className = 'controls';
+
+  const next = document.createElement('button');
+  next.className = 'action dark';
+  next.textContent = 'NEXT JOKE →';
+
+  next.onclick = () => {
+   selected = (selected+1)%jokes.length;
+   render();
+  };
+
+  const copy = document.createElement('button');
+  copy.className = 'action';
+  copy.textContent = 'COPY ↗';
+  copy.onclick = () => copyText(joke);
+
+  const share = document.createElement('button');
+  share.className = 'action';
+  share.textContent = 'SHARE ↗';
+  share.onclick = () => shareText(joke);
+
+  controls.append(next,copy,share);
+  view.append(label,p,controls);
+
+ }
+
+ document.querySelectorAll('.react').forEach(b => {
+
+  const key = current+'-'+selected+'-'+b.dataset.emoji;
+
+  b.classList.toggle('active',!!reactions[key]);
+
+  b.querySelector('small').textContent =
+   reactions[key] ? '1' : '0';
+
+ });
+
+}
+
+function addJoke() {
+
+ const field = document.getElementById('new-joke');
+ const title = document.getElementById('joke-title');
+
+ const value = field.value.trim();
+
+ if(!value) {
+  toast('WRITE A JOKE FIRST!');
+  return;
+ }
+
+ data[current].push(
+  (title.value.trim() ? title.value.trim()+'\n' : '') + value
+ );
+
+ const saved = {};
+
+ Object.keys(data).forEach(k => {
+  saved[k] = data[k].slice(starter[k].length);
+ });
+
+ localStorage.setItem('abhq_user_jokes',JSON.stringify(saved));
+
+ selected = data[current].length-1;
+
+ field.value = '';
+ title.value = '';
+
+ render();
+
+ toast('JOKE SAVED ✓');
+
+}
+
+function react(btn) {
+
+ const key = current+'-'+selected+'-'+btn.dataset.emoji;
+
+ reactions[key] = !reactions[key];
+
+ render();
+
+}
+
+async function copyText(t) {
+
+ try {
+  await navigator.clipboard.writeText(t);
+  toast('COPIED ✓');
+ } catch(e) {
+  toast('COPY NOT AVAILABLE');
+ }
+
+}
+
+async function shareText(t) {
+
+ if(navigator.share) {
+
+  try {
+   await navigator.share({
+    title:"Ayon's Brainrot HQ",
+    text:t,
+    url:location.href
+   });
+  } catch(e) {}
+
+ } else {
+  copyText(t);
+ }
+
+}
+
+let toastTimer;
+
+function toast(msg) {
+
+ const el = document.getElementById('toast');
+
+ el.textContent = msg;
+ el.classList.add('show');
+
+ clearTimeout(toastTimer);
+
+ toastTimer = setTimeout(() => {
+  el.classList.remove('show');
+ },1700);
+
+}
+
+</script>
+</body>
+</html>
